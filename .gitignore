@@ -1,0 +1,6 @@
+hw_1.ipynb
+logs/
+raw/
+models/
+lightning_logs/
+src/__pycache__/
