@@ -1,0 +1,10 @@
+torch
+torchvision
+pytorch-lightning
+torchmetrics
+albumentations
+scikit-learn
+pandas
+numpy
+matplotlib
+Pillow
