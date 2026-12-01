@@ -52,15 +52,12 @@ class ImageDataset(Dataset):
 def make_three_datasets():
     random.seed(42)
     row_path = './raw/Indoor vs Outdoor/'    
-    all_samples = make_samples(row_path)
-    random.shuffle(all_samples)    
-    print(all_samples[1])
-    print(len(all_samples))
+    all_samples = make_samples(row_path)   
 
     train_val_samples, test_samples = train_test_split(
             all_samples,
             test_size=0.15,
-            stratify=[sample[1] for sample in all_samples],
+            # stratify=[sample[1] for sample in all_samples],
             random_state=42
         )
     train, val = train_test_split(
@@ -68,7 +65,7 @@ def make_three_datasets():
             test_size=0.3,
             shuffle=True,
             random_state=42,
-            stratify=[item[1] for item in train_val_samples]
+            # stratify=[item[1] for item in train_val_samples]
         )
     train_aug = get_train_augmentation()
     val_aug = get_val_augmentation()

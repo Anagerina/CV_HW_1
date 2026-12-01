@@ -1,16 +1,19 @@
-import torchvision.models as models
 import torch.nn as nn
 import torch
 import pytorch_lightning as pl
+from torchmetrics.classification import MulticlassConfusionMatrix
 
 
 
 class ClassificationModule(pl.LightningModule):
-    def __init__(self, model):
+    def __init__(self, model, lr):
         super().__init__()
         self.model = model
         self.save_hyperparameters(ignore=['model'])
         self.criterion = nn.CrossEntropyLoss()
+        self.lr = lr
+        self.conf_matrx = MulticlassConfusionMatrix(2,)
+
 
     def forward(self, x):
         return self.model(x)
@@ -42,9 +45,9 @@ class ClassificationModule(pl.LightningModule):
         acc = (logits.argmax(dim=-1) == labels).float().mean()
         self.log('test_loss', loss, on_step=False, on_epoch=True, prog_bar=True)
         self.log('test_acc', acc, on_step=False, on_epoch=True, prog_bar=True)
-
+        self.conf_matrx.update(logits, labels)
         return loss
 
-    def configure_optimizers(self,):
-        return torch.optim.Adam(self.parameters(), lr=1e-3)
+    def configure_optimizers(self):
+        return torch.optim.Adam(self.parameters(), lr=self.lr)
     
